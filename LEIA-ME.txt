@@ -1,0 +1,6 @@
+VOLT 4.0.0
+1. Duplo clique em VOLT.bat (pede administrador uma vez).
+2. Novo: Overclock (tecla 4), Overlay (5), Sessoes (6), Saude (7). Leia a secao "Novo no VOLT 4" do MANUAL.html.
+3. Temperatura da CPU no overlay: HWiNFO64 > Settings > Shared Memory Support ligado.
+4. RELATORIO.bat gera o pacote para o Claude. RESTAURAR_TUDO.bat desfaz tudo.
+5. A pasta _dev tem o codigo-fonte separado (src, ui, build.py, testes). O VOLT roda so com o volt.py.

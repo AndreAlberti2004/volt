@@ -1,0 +1,80 @@
+/* ===== VOLT 4 motion system + launch intro (D2). Helpers documented at the top of ui/js/05_intro.js. =====
+   Rules: transform/opacity only; ease-out for enter/exit, ease-in-out for on-screen moves; repeated actions stay
+   instant; everything is off under prefers-reduced-motion. */
+:root{
+  /* local names bound to D1's motion tokens (DESIGN.md section 7); fallbacks only if 00_tokens.css is missing */
+  --vm-ease-out:var(--ease-out,cubic-bezier(.22,1,.36,1));
+  --vm-ease-in-out:var(--ease-in-out,cubic-bezier(.65,0,.35,1));
+  --vm-press:var(--dur-press,80ms);
+  --vm-enter:180ms;
+  --vm-toast:var(--dur-base,200ms);
+}
+
+/* ---- launch intro ---- */
+#vIntro{position:fixed;inset:0;z-index:100;background:var(--bg,#0A0B0D);overflow:hidden;contain:strict;cursor:default;user-select:none}
+#vIntro canvas{position:absolute;inset:0;display:block}
+#vIntro .vi-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+/* same em proportions as the header .wordmark (bolt 16px, gap 8px at 15px text), so the fly-in lands 1:1 */
+#vIntro .vi-lock{display:flex;align-items:center;gap:.533em;font:600 clamp(44px,6.2vw,72px)/1 var(--mono);letter-spacing:.24em;color:var(--text,#ECEAE3);will-change:transform}
+#vIntro .vi-bolt{width:1.0667em;height:1.0667em;fill:var(--accent,#FFD91A);flex:none;filter:drop-shadow(0 0 .18em var(--accent-glow,rgba(255,217,26,.35)))}
+#vIntro .vi-word{display:inline-flex}
+#vIntro .vi-ch{display:inline-block;opacity:0;transform:translateY(.12em)}
+#vIntro .vi-ch.in{opacity:1;transform:none;transition:opacity 160ms var(--vm-ease-out),transform 220ms var(--vm-ease-out)}
+#vIntro .vi-meta{display:flex;gap:14px;align-items:center;min-height:16px;font:600 11px/14px var(--display,var(--mono));text-transform:uppercase;letter-spacing:var(--silk-track,.09em);color:var(--text-3,#86847C);opacity:0;transform:translateY(4px)}
+#vIntro .vi-meta.in{opacity:1;transform:none;transition:opacity 220ms var(--vm-ease-out),transform 260ms var(--vm-ease-out)}
+#vIntro .vi-mach{text-transform:none;letter-spacing:.04em}
+#vIntro .vi-rdy{color:var(--accent,#FFD91A)}
+#vIntro .vi-rdy:empty{display:none}
+#vIntro .vi-rdy::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:8px;vertical-align:1px;box-shadow:0 0 8px currentColor}
+html.vi-on #hdr .wordmark{opacity:0}
+#hdr .wordmark{transition:opacity var(--dur-fast,120ms) var(--vm-ease-out)}
+
+/* ---- page enter (also usable by page code on any block) ---- */
+.vm-enter{animation:vm-in var(--vm-enter) var(--vm-ease-out) both}
+@keyframes vm-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ---- live value tick: color only, no layout, ~300 ms ---- */
+.vm-tick-up{animation:vm-up 320ms var(--vm-ease-out)}
+.vm-tick-dn{animation:vm-dn 320ms var(--vm-ease-out)}
+@keyframes vm-up{from{color:var(--accent,#FFD91A)}}
+@keyframes vm-dn{from{color:var(--text-2,#A3A199)}}
+
+/* ---- charge pulse (confirmations) ---- */
+.vm-pulse{--vm-pc:var(--accent,#FFD91A);animation:vm-ring 620ms var(--vm-ease-out)}
+.vm-pulse-ok{--vm-pc:var(--ok,#4FD688)}
+.vm-pulse-warn{--vm-pc:var(--warn,#FF8F3A)}
+.vm-pulse-bad{--vm-pc:var(--bad,#FF5466)}
+@keyframes vm-ring{
+  from{box-shadow:0 0 0 0 color-mix(in srgb,var(--vm-pc) 60%,transparent)}
+  to{box-shadow:0 0 0 10px color-mix(in srgb,var(--vm-pc) 0%,transparent)}
+}
+
+/* ---- skeleton shimmer: a translated highlight, not a background-position repaint ---- */
+.vm-skel-wrap{display:grid;gap:10px;padding:6px 0}
+.vm-skel{position:relative;height:12px;border-radius:3px;background:var(--raised,#181B1F);overflow:hidden}
+.vm-skel::after{content:"";position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--text,#ECEAE3) 7%,transparent),transparent);
+  animation:vm-shim 1.3s var(--vm-ease-in-out) infinite}
+@keyframes vm-shim{to{transform:translateX(100%)}}
+
+/* ---- press feedback (instant down, quick release) ---- */
+.btn,.icbtn,button.pill,.seg button,.chip{transition-property:transform,border-color,background-color,color;transition-duration:var(--vm-press);transition-timing-function:var(--vm-ease-out)}
+.btn:not([disabled]):active,.icbtn:active,button.pill:active,.chip:active,.seg button:active{transform:scale(.98)}
+
+/* ---- toasts, modal, drawer ---- */
+.toast{animation:vm-toast var(--vm-toast) var(--vm-ease-out) both}
+@keyframes vm-toast{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+#modal.open{animation:vm-fade 160ms var(--vm-ease-out) both}
+#modal.open>*{animation:vm-pop 200ms var(--vm-ease-out) both}
+@keyframes vm-fade{from{opacity:0}to{opacity:1}}
+@keyframes vm-pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+#drawer{transition-timing-function:var(--vm-ease-out)}
+
+@media (prefers-reduced-motion:reduce){
+  #vIntro{display:none}
+  html.vi-on #hdr .wordmark{opacity:1}
+  .vm-enter,.vm-tick-up,.vm-tick-dn,.vm-pulse,.toast,#modal.open,#modal.open>*{animation:none}
+  .vm-skel::after{animation:none;transform:none;opacity:.5}
+  .btn,.icbtn,button.pill,.seg button,.chip{transition:none}
+  .btn:active,.icbtn:active,button.pill:active,.chip:active,.seg button:active{transform:none}
+}

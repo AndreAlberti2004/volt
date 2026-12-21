@@ -1,0 +1,51 @@
+/* VOLT 4 design tokens. Source of truth: DESIGN.md (D1). Use var(--x); never raw hex in components. */
+:root{
+  /* chassis */
+  --bg:#0A0B0D;--surface:#111316;--raised:#181B1F;--sunken:#060708;--hover:#1C1F24;
+  --line:#22252A;--line-strong:#33373D;--grid:rgba(255,255,255,.028);--grid-major:rgba(255,255,255,.05);
+  --hi:rgba(255,255,255,.035);
+  /* ink */
+  --text:#ECEAE3;--text-2:#A3A199;--text-3:#86847C;
+  /* signature: high-voltage yellow, only for energised things */
+  --accent:#FFD91A;--accent-hover:#FFE45C;--accent-ink:#0A0B0D;--accent-dim:#8A7608;--select:#1D1B10;
+  --accent-glow:rgba(255,217,26,.35);
+  /* status */
+  --ok:#4FD688;--ok-tint:#10261A;--warn:#FF8F3A;--warn-tint:#2A1A0D;--bad:#FF5466;--bad-tint:#2B1015;
+  --neutral:#A3A199;--info:#38CFE0;--info-tint:#0C2327;
+  --ok-line:rgba(79,214,136,.35);--warn-line:rgba(255,143,58,.4);--bad-line:rgba(255,84,102,.4);
+  /* v3 aliases (markup and JS still use these) */
+  --gain:var(--ok);--gain-tint:var(--ok-tint);--loss:var(--bad);--loss-tint:var(--bad-tint);
+  --caution:var(--warn);--caution-tint:var(--warn-tint);
+  /* chart channels (bench-scope convention) */
+  --ch1:#FFD91A;--ch2:#38CFE0;--ch3:#F062C8;--ch4:#8C8CFF;
+  /* thermal ramp (iron) */
+  --heat-0:#2A2F6B;--heat-1:#6A2A9E;--heat-2:#C42E6E;--heat-3:#F05A28;--heat-4:#FFB21A;--heat-5:#FFF3C4;
+  --heat-ramp:linear-gradient(90deg,var(--heat-0) 0%,var(--heat-1) 25%,var(--heat-2) 50%,var(--heat-3) 70%,var(--heat-4) 86%,var(--heat-5) 100%);
+  /* type */
+  --display:"Bahnschrift","DIN Alternate","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  --ui:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Noto Sans","DejaVu Sans",sans-serif;
+  --mono:"Cascadia Mono","Cascadia Code",Consolas,ui-monospace,"DejaVu Sans Mono",monospace;
+  --fs-11:11px;--fs-12:12px;--fs-13:13px;--fs-14:14px;--fs-16:16px;--fs-20:20px;--fs-30:30px;--fs-44:44px;--fs-64:64px;
+  --silk-track:.09em;
+  /* space */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s14:56px;
+  /* shape */
+  --r-hair:2px;--r-ctl:3px;--r-panel:4px;--r-round:999px;
+  --shadow-pop:0 1px 0 rgba(255,255,255,.04) inset,0 12px 32px -8px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.4);
+  --scrim:rgba(4,5,6,.72);
+  /* shell */
+  --rail:216px;--hdr:48px;--act:32px;--content-max:1360px;
+  /* motion (D2 owns usage) */
+  --dur-press:80ms;--dur-fast:120ms;--dur-base:200ms;--dur-slow:320ms;--dur-intro:1400ms;
+  --ease-out:cubic-bezier(.22,1,.36,1);--ease-in-out:cubic-bezier(.65,0,.35,1);--ease-in:cubic-bezier(.55,0,1,.45);--ease-trace:linear;
+  --fast:var(--dur-fast);--slow:var(--dur-base);
+  /* overlay themes (match the GDI renderer; see DESIGN.md section 6) */
+  --ov-volt-bg:#0A0B0D;--ov-volt-border:#33373D;--ov-volt-label:#86847C;--ov-volt-value:#ECEAE3;--ov-volt-accent:#FFD91A;
+  --ov-mono-bg:#000000;--ov-mono-label:#9A9A9A;--ov-mono-value:#FFFFFF;--ov-mono-accent:#FFFFFF;
+  --ov-min-label:#C8C8C8;--ov-min-value:#FFFFFF;--ov-min-outline:#000000;
+  --ov-warn:#FF8F3A;--ov-bad:#FF5466;
+  /* empty-state glyph: the app's gauge icon (ICONS.gauge in app.js) as a mask, painted with --text-3 */
+  --empty-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.2 11.5a5.8 5.8 0 1 1 11.6 0'/%3E%3Cpath d='M8 11.5l2.8-3.8'/%3E%3Cpath d='M4.2 7.3l.8.6M8 4.6v1M11.8 7.3l-.8.6'/%3E%3C/svg%3E");
+  color-scheme:dark;
+}
+@media (max-width:1240px){:root{--rail:184px}}

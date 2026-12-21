@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOLT 4 Manual</title>
+<style>
+:root{--bg:#14161A;--surface:#1A1D22;--raised:#22262C;--line:#2C3138;--text:#E8EAED;--text2:#A9AFB8;--text3:#878E9A;--accent:#5CCFFF;--gain:#5BD08A;--loss:#FF7070;--caution:#F2B14C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:.5px}
+h1 b{color:var(--accent)}
+.sub{color:var(--text2);margin:0 0 28px}
+h2{font-size:19px;margin:36px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:20px 0 6px;color:var(--text)}
+p,li{color:var(--text2)}
+strong{color:var(--text)}
+a{color:var(--accent)}
+code,kbd{font-family:"Cascadia Mono",Consolas,monospace;font-size:13px;background:var(--raised);padding:1px 6px;border-radius:4px;color:var(--text)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:14px 0}
+.box.hot{border-color:var(--accent)}
+.box.warn{border-color:var(--caution)}
+.box.no{border-color:var(--loss)}
+.tag{display:inline-block;font-size:12px;padding:0 8px;border-radius:10px;margin-right:6px;background:var(--raised);color:var(--text2)}
+.tag.rec{color:var(--gain)}
+.tag.opt{color:var(--accent)}
+.tag.no{color:var(--loss)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--text3);font-weight:600}
+td{color:var(--text2)}
+ol li,ul li{margin:4px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;padding-left:36px;position:relative;margin:10px 0}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--raised);color:var(--accent);text-align:center;font:600 13px/24px "Cascadia Mono",Consolas,monospace}
+</style>
+</head>
+<body>
+<main>
+<h1><b>VOLT</b> 4 &middot; manual rápido</h1>
+<p class="sub">O que é, como usar, o que baixar e como desfazer qualquer coisa. Leitura de 5 minutos.</p>
+
+<h2>Novo no VOLT 4</h2>
+<ul>
+<li><strong>Overclock da GPU</strong> (tecla 4). Offsets de clock do núcleo e da memória pela biblioteca oficial da NVIDIA (NVML). Nunca mexe em tensão nem na CPU. Limites fixos: núcleo de &minus;200 a +150 MHz, memória de &minus;500 a +500 MHz, e nunca além do que o driver permite. Nada é aplicado sem você confirmar na tela. A <strong>busca automática</strong> sobe passo a passo com carga real na GPU; no primeiro problema (reset do driver, erro, mais de 87 &deg;C) volta ao original na hora, e o valor final fica 2 passos abaixo do último estável. Os offsets somem ao fechar o VOLT ou reiniciar, a não ser que você ligue <em>manter até reiniciar</em>. Na memória, rode a busca automática uma vez antes de aplicar à mão: ela confere a unidade que o driver usa.</li>
+<li><strong>Overlay no jogo</strong> (tecla 5). Um processo pequeno e separado que desenha por cima do jogo, sem injetar nada (seguro com FACEIT, Vanguard e EAC). Personalize itens, posição, tamanho, tema e cores com a prévia ao vivo. Ctrl+Shift+F10 mostra e esconde. Continua rodando com a janela do VOLT fechada. Aparece em tela cheia sem borda e em janela; em tela cheia exclusiva o Windows esconde qualquer janela por cima.</li>
+<li><strong>Temperatura da CPU no overlay</strong>: abra o HWiNFO64, vá em Settings e ligue <em>Shared Memory Support</em> (na versão grátis ele desliga sozinho depois de 12 horas; é só ligar de novo). O LibreHardwareMonitor não serve aqui, porque o FACEIT bloqueia o driver dele.</li>
+<li><strong>Sessões</strong> (tecla 6). Com o overlay ligado, cada partida vira um relatório: FPS médio, 1% e 0,1% low, histograma, temperatura média, pico e p95 da CPU e da GPU, tempo acima do limite, picos de uso, VRAM e RAM, quanto tempo a GPU ficou limitada. Dá para comparar duas sessões.</li>
+<li><strong>Saúde</strong> (tecla 7). Varredura só de leitura: erros de hardware do Windows (WHEA), resets do driver de vídeo, desligamentos inesperados, telas azuis, travamentos de jogos, SMART e espaço dos discos, saúde da bateria, pentes de memória e drivers com problema. Cada achado mostra a evidência e o que fazer.</li>
+</ul>
+
+<h2>1. Abrir o VOLT</h2>
+<ol class="steps">
+<li>Dê dois cliques em <code>VOLT.bat</code>. Ele procura sozinho um Python que funcione no seu PC (primeiro o Anaconda, depois o do python.org) e não instala nada.</li>
+<li>O Windows pergunta uma vez se o VOLT pode rodar como administrador. Responda <strong>Sim</strong>. Se responder Não, o VOLT abre em <strong>modo limitado</strong>: ele lê e mede, mas não aplica nada (tem um botão para pedir de novo).</li>
+<li>A interface abre numa janela própria do Edge. Fechar a janela fecha o VOLT e desfaz as mudanças temporárias (por exemplo o timer de 0,5 ms).</li>
+</ol>
+<p>Também funciona com <code>python volt.py</code> no terminal do VS Code ou no Spyder. O VOLT usa só a biblioteca padrão do Python, então não depende de PySide6, Qt ou pip.</p>
+
+<h2>2. Primeiro uso: o caminho em 5 passos</h2>
+<p>Na tela <strong>Início</strong>, o botão de otimizar segue esta ordem. Você pode parar em qualquer passo.</p>
+<ol class="steps">
+<li><strong>Verificar.</strong> Só leitura. Mede o PC inteiro (telas, GPU, energia, memória, disco, segundo plano, segurança) e mostra cada achado com a prova (o valor que ele leu).</li>
+<li><strong>Plano.</strong> A lista do que vale a pena para este PC, com o parâmetro que muda (atual para alvo), o ganho esperado com fonte, o risco e se pede reinício. Nada é aplicado sem você conferir.</li>
+<li><strong>Aplicar.</strong> Cria um ponto de restauração, grava cada mudança no diário antes de mexer, aplica e lê de volta para confirmar que o Windows aceitou.</li>
+<li><strong>Medir.</strong> Testa ligado contra desligado, várias vezes alternando, e só diz que houve ganho quando a diferença passa do ruído do seu PC. O que não deu para medir aparece como estimativa, nunca como ganho.</li>
+<li><strong>Relatório.</strong> Gera o pacote para você me mandar (seção 6).</li>
+</ol>
+<div class="box">
+<p><strong>Como ler os ganhos:</strong> <code>&#9679;</code> preenchido = medido no seu PC (com o ruído e o número de rodadas ao lado). <code>&#9675;</code> vazio = estimativa de fontes externas, sempre como faixa. "Abaixo do ruído" quer dizer que o teste não conseguiu provar diferença.</p>
+</div>
+
+<h2>3. A maior melhoria do seu PC não é um ajuste do Windows</h2>
+<div class="box hot">
+<p><strong>O monitor de 200 Hz está ligado na porta USB-C, que passa pela GPU Intel.</strong> Cada quadro que a RTX 4060 desenha é copiado para a Intel antes de ir para a tela. Isso custa FPS, adiciona atraso e impede o G-SYNC.</p>
+<p><strong>O que fazer:</strong> ligue o monitor de 200 Hz na porta <strong>HDMI</strong> do notebook (ela é ligada direto na RTX). É grátis, não precisa reiniciar e dá para desfazer trocando o cabo de volta. Depois, rode o passo Medir para ver o ganho real no seu PC. O VOLT confirma sozinho em qual porta e em qual GPU cada tela está.</p>
+<p>Para jogar na tela do próprio notebook, a solução equivalente é o modo "Discreto" da GPU (chave MUX) na BIOS. O VOLT explica o passo a passo, mas não muda isso sozinho, porque precisa reiniciar e a tela USB-C pode apagar.</p>
+</div>
+
+<h2>4. O que baixar (tudo opcional)</h2>
+<p>O VOLT funciona sem nada disso. Cada ferramenta abaixo destrava uma parte. Coloque os arquivos na pasta <code>tools</code> ao lado do <code>volt.py</code>, e o VOLT acha sozinho. A tela <strong>Configurações &gt; Ferramentas</strong> mostra o que ele encontrou.</p>
+<table>
+<tr><th>Ferramenta</th><th>Para quê</th><th>Onde baixar</th><th>Observação</th></tr>
+<tr><td><span class="tag rec">recomendado</span><strong>PresentMon 2.6.0</strong> (Intel, versão console)</td><td>Medir FPS, 1% low e atraso de verdade dentro do jogo</td><td><a href="https://github.com/GameTechDev/PresentMon/releases/download/v2.6.0/PresentMon-2.6.0-x64.exe">PresentMon-2.6.0-x64.exe</a> (<a href="https://github.com/GameTechDev/PresentMon/releases">página de versões</a>)</td><td>Salve em <code>tools</code>. Você já tem o CapFrameX, e o VOLT também usa o PresentMon que vem com ele.</td></tr>
+<tr><td><span class="tag rec">recomendado</span><strong>Driver NVIDIA atual</strong></td><td>O seu driver 592.82 está abaixo do mínimo de segurança da NVIDIA (boletim de setembro de 2026)</td><td><a href="https://www.nvidia.com/en-us/software/nvidia-app/">NVIDIA App</a> ou <a href="https://www.nvidia.com/en-us/geforce/drivers/">página de drivers</a></td><td>Instale o mais recente (617.42 ou mais novo). O Painel de Controle NVIDIA antigo foi aposentado; as opções agora ficam no NVIDIA App.</td></tr>
+<tr><td><span class="tag opt">opcional</span><strong>DiskSpd</strong> (Microsoft)</td><td>Teste real do SSD, sem o cache do Windows</td><td><a href="https://github.com/microsoft/diskspd/releases">github.com/microsoft/diskspd</a></td><td>Coloque o <code>diskspd.exe</code> (pasta amd64) em <code>tools</code>. Sem ele, o VOLT avisa que o teste de disco é "em cache".</td></tr>
+<tr><td><span class="tag opt">opcional</span><strong>LibreHardwareMonitor</strong></td><td>Temperatura e potência do processador (o Windows sozinho não mostra no seu notebook)</td><td><a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases">github.com/LibreHardwareMonitor</a></td><td>Ligue o "Remote Web Server" (porta 8085) e o VOLT lê de lá. <strong>Feche antes de jogar FACEIT ou Valorant</strong>: o driver dele (PawnIO) é bloqueado pelo FACEIT.</td></tr>
+<tr><td><span class="tag opt">opcional</span><strong>LatencyMon</strong></td><td>Achar driver que causa travadinhas (DPC)</td><td><a href="https://www.resplendence.com/latencymon">resplendence.com/latencymon</a></td><td>Rodar com os jogos fechados, por uns 5 minutos.</td></tr>
+<tr><td><span class="tag opt">opcional</span><strong>DDU</strong></td><td>Instalação limpa do driver de vídeo, só se o driver der problema</td><td><a href="https://www.wagnardsoft.com/display-driver-uninstaller-ddu-">wagnardsoft.com</a></td><td>Não é necessário para atualizar normalmente.</td></tr>
+<tr><td><span class="tag opt">opcional</span><strong>NVIDIA Profile Inspector</strong></td><td>Ajustes avançados por jogo</td><td><a href="https://github.com/Orbmu2k/nvidiaProfileInspector/releases">versão original</a> ou <a href="https://github.com/xHybred/NvidiaProfileInspectorRevamped/releases">Revamped</a></td><td>Para quem quer mexer fundo. O VOLT só lê e orienta.</td></tr>
+<tr><td><span class="tag opt">web</span><strong>Teste de bufferbloat</strong></td><td>Ver se a internet trava quando alguém usa a rede (o maior problema de rede em jogo)</td><td><a href="https://www.waveform.com/tools/bufferbloat">waveform.com/tools/bufferbloat</a></td><td>O VOLT tem o próprio teste; este serve para conferir. A correção é no roteador (SQM).</td></tr>
+<tr><td><span class="tag opt">HP</span><strong>BIOS e drivers do OMEN 16</strong></td><td>BIOS mais nova (você está na F.26)</td><td><a href="https://support.hp.com/us-en/drivers/omen-by-hp-16.1-inch-gaming-laptop-pc-16-wd0000/2101566660">suporte HP do OMEN 16-wd0000</a></td><td>Atualize na tomada, com a bateria carregada.</td></tr>
+</table>
+
+<div class="box no">
+<p><span class="tag no">não instale</span><strong>OmenMon</strong> (usa um driver WinRing0, que conflita com a Integridade de Memória e com o FACEIT; o VOLT tem o próprio "Modo desempenho HP" sem driver), <strong>ThrottleStop</strong> e undervolt de CPU (bloqueado neste notebook e conflita com anti-cheat), e "sistemas otimizados" como Atlas OS ou ReviOS (desligam proteções que o FACEIT exige).</p>
+</div>
+
+<h2>5. Segurança: como desfazer qualquer coisa</h2>
+<ul>
+<li><strong>Diário de mudanças.</strong> Antes de mexer em qualquer coisa, o VOLT grava o valor original. Na gaveta de <strong>Atividade</strong> cada mudança tem um botão <strong>Desfazer</strong>.</li>
+<li><strong>Desfazer seguro.</strong> Se o Windows ou você mudou o valor depois do VOLT, ele avisa e não sobrescreve.</li>
+<li><strong>RESTAURAR_TUDO.bat.</strong> Desfaz tudo o que o VOLT mudou, sem abrir a interface. Inclui as 17 preferências de GPU dos jogos que o VOLT 2 aplicou (elas aparecem como mudanças "mantidas" e você decide).</li>
+<li><strong>VOLT_RESTAURAR.cmd</strong> (dentro de <code>volt_data</code>). Gerado a cada aplicação, desfaz as mudanças usando só comandos do Windows, mesmo se o Python quebrar.</li>
+<li><strong>Ponto de restauração.</strong> Criado antes de cada aplicação (o Windows só permite um a cada 24 horas; o VOLT contorna isso e avisa se a Proteção do Sistema estiver desligada).</li>
+<li><strong>O que o VOLT nunca faz:</strong> desligar a Integridade de Memória ou o VBS com FACEIT/Valorant instalados, mexer em bcdedit de teste, desligar proteções contra exploits, ou mexer em processos de anti-cheat.</li>
+</ul>
+
+<h2>6. O relatório para o Claude</h2>
+<p>Use o botão <strong>Copiar resumo para o Claude</strong> na tela Relatório, ou dê dois cliques em <code>RELATORIO.bat</code>. O VOLT gera <code>volt_data\reports\VOLT_relatorio_AAAAMMDD_HHMM.zip</code> com:</p>
+<ul>
+<li><code>RESUMO_PARA_CLAUDE.md</code>: o resumo curto (cabe numa mensagem), com máquina, achados, mudanças, medições e erros;</li>
+<li>os dados completos em JSON (verificação, catálogo, diário, medições, stress, autoteste) e o log;</li>
+<li><code>relatorio.html</code> para você ler.</li>
+</ul>
+<p>Os caminhos com o seu nome de usuário saem anonimizados.</p>
+
+<h2>7. Problemas comuns</h2>
+<table>
+<tr><th>Aconteceu</th><th>O que fazer</th></tr>
+<tr><td>"Não achei nenhum Python que funcione"</td><td>Instale o Python do <a href="https://www.python.org/downloads/windows/">python.org</a> e rode o <code>VOLT.bat</code> de novo. Ou defina <code>VOLT_PYTHON</code> com o caminho do python.exe.</td></tr>
+<tr><td>A janela não abriu</td><td>O console mostra o endereço; abra no Edge. Se o Edge não existir, o VOLT tenta o Chrome e depois o navegador padrão.</td></tr>
+<tr><td>Apareceu "modo limitado"</td><td>Você respondeu Não ao administrador. Clique em <strong>Reiniciar como administrador</strong> no topo.</td></tr>
+<tr><td>Um ajuste diz "o Windows não manteve"</td><td>Alguma política ou o hardware não aceita. O VOLT não conta como aplicado.</td></tr>
+<tr><td>Algo ficou estranho depois de aplicar</td><td>Gaveta Atividade &gt; Desfazer no item, ou <code>RESTAURAR_TUDO.bat</code>.</td></tr>
+</table>
+<p class="sub" style="margin-top:28px">VOLT 4.0.0 &middot; dezembro de 2026</p>
+</main>
+</body>
+</html>

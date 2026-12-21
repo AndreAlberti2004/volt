@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+volt_data/
+*.log
+*.zip
+_dev/volt.py

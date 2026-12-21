@@ -1,0 +1,1 @@
+Coloque aqui as ferramentas opcionais (PresentMon, DiskSpd...). Voce pode copiar a pasta tools inteira do VOLT3. Veja MANUAL.html.
